@@ -14,6 +14,7 @@ export const profile = {
   email: 'hariton.stefan@outlook.com',
   phone: '+373 69 73 86 94',
   github: 'github.com/haritonstefan',
+  linkedin: 'linkedin.com/in/stefanhariton',
 };
 
 export const about = [

@@ -41,6 +41,7 @@ const phoneHref = `tel:${profile.phone.replace(/\s+/g, '')}`;
       <p>
         <a href={`mailto:${profile.email}`}>{profile.email}</a>,{' '}
         <a href={`https://${profile.github}`}>{profile.github}</a>,{' '}
+        <a href={`https://www.${profile.linkedin}`}>{profile.linkedin}</a>,{' '}
         <a href={phoneHref}>{profile.phone}</a>
       </p>
     </section>
