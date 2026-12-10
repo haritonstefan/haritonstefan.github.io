@@ -1,0 +1,560 @@
+@font-face {
+  font-family: Consolas;
+  src: url('/fonts/Consolas.woff') format('woff'), url('/fonts/Consolas.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Monad;
+  src: url('/fonts/MonadRegular.woff') format('woff'), url('/fonts/MonadRegular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: CallingCode;
+  src: url('/fonts/CallingCode-Regular.woff') format('woff'),
+    url('/fonts/CallingCode-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --orange: #e69966;
+  --teal: #74b8c4;
+  --chip: #176878;
+  --tooltip-bg: #271810;
+  --tooltip-border: #56443b;
+  --mono: CallingCode, Consolas, ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: #000;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Monad, system-ui, sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Fixed space backdrop; a pseudo-element avoids the iOS background-attachment bug. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #000 url('/img/reduced.jpg') no-repeat center center / cover;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: rgba(116, 184, 196, 0.5);
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--teal);
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Swinging light bulbs */
+.bulb {
+  position: fixed;
+  background: url('/img/bulb-1.png') no-repeat center top / contain;
+  transform-origin: center top;
+  pointer-events: none;
+  animation: pendulum 30s infinite cubic-bezier(0.31, 0.44, 0.445, 1.65);
+}
+
+.bulb1 {
+  inset: 0;
+  z-index: 3;
+  background-position: center center;
+  animation-duration: 40s;
+}
+
+.bulb2 {
+  width: 144px;
+  height: 418px;
+  left: 36%;
+  top: 21%;
+  z-index: 2;
+  animation-duration: 20s;
+}
+
+.bulb3 {
+  width: 72px;
+  height: 309px;
+  left: 32%;
+  top: 266px;
+  z-index: 1;
+}
+
+@keyframes pendulum {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  25%,
+  75% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+}
+
+/* Main column, faded at the edges */
+.container {
+  position: relative;
+  z-index: 9;
+  width: min(800px, 100%);
+  margin: 0 auto;
+  padding: 0 0 60px;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 1%,
+    rgba(0, 0, 0, 0.8) 10%,
+    rgba(0, 0, 0, 0.8) 90%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.sh-box {
+  padding: 50px 30px;
+}
+
+.row::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.shadow-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(215, 215, 215, 0.75), rgba(0, 0, 0, 0));
+  box-shadow: 0 -2px 4px rgba(136, 136, 136, 0.75);
+}
+
+h1,
+h2 {
+  font-weight: normal;
+}
+
+h2.title {
+  margin: 0 0 30px;
+  font-size: 1.5rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.slogan {
+  margin: 0;
+  font-size: 20px;
+  line-height: 30px;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 0 20px;
+}
+
+.description {
+  padding-right: 0;
+}
+
+.description h1 {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.description .first {
+  display: block;
+  font-size: 40px;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+
+.description .last {
+  display: block;
+  font-size: 45px;
+  color: var(--teal);
+}
+
+.position {
+  padding-left: 0;
+  flex: 1;
+}
+
+.position p {
+  margin: 0;
+  font-size: 30px;
+  opacity: 0.8;
+  text-transform: uppercase;
+}
+
+.rocket {
+  width: 145px;
+  flex-shrink: 0;
+  margin-right: 60px;
+  align-self: center;
+}
+
+.rocket img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* About */
+.about-me p {
+  font-family: var(--mono);
+  text-align: justify;
+  line-height: 20px;
+  margin: 0 0 12px;
+}
+
+/* Skills & languages */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+}
+
+.skills-block {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 8px;
+}
+
+.skills-block .item {
+  font-family: var(--mono);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 6px 10px 4px;
+  background: var(--chip);
+}
+
+.languages {
+  text-align: center;
+}
+
+.languages-block .item {
+  font-family: var(--mono);
+  margin-bottom: 10px;
+}
+
+.cert-title {
+  margin-top: 40px !important;
+}
+
+/* Experience: a vertical orbit of planets */
+.experience {
+  position: relative;
+  overflow: hidden;
+}
+
+.experience::before {
+  /* the faint orbit arcs from the original design */
+  content: '';
+  position: absolute;
+  width: 1000px;
+  height: 1400px;
+  left: -930px;
+  top: 50%;
+  margin-top: -700px;
+  border-radius: 100%;
+  opacity: 0.4;
+  box-shadow: 0 -1px 27px rgba(136, 136, 136, 0.75), 80px 0 27px -20px rgba(136, 136, 136, 0.5);
+  pointer-events: none;
+}
+
+.orbit {
+  position: relative;
+  padding-left: 70px;
+}
+
+.orbit::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--orange), rgba(116, 184, 196, 0.6) 15%, rgba(116, 184, 196, 0.1));
+}
+
+.stop {
+  position: relative;
+  margin-bottom: 26px;
+}
+
+.planet {
+  position: absolute;
+  left: -64px;
+  top: -4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: url('/img/planet1.png') center / 100%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.stop:hover .planet,
+.stop:focus-within .planet {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.1);
+  transform: scale(1.1);
+}
+
+.present .planet {
+  width: 50px;
+  height: 50px;
+  left: -70px;
+  top: 10px;
+  background: var(--orange);
+}
+
+.present .planet::before {
+  content: '';
+  position: absolute;
+  width: 35px;
+  height: 32px;
+  left: 50%;
+  top: -38px;
+  margin-left: -17.5px;
+  background: url('/img/rocket1.png') center / 100% no-repeat;
+}
+
+.present {
+  padding-top: 30px;
+}
+
+details summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 16px;
+  padding: 4px 0;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary:focus-visible {
+  outline: 1px dotted var(--teal);
+  outline-offset: 4px;
+}
+
+.company {
+  font-size: 20px;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.present .company {
+  color: var(--orange);
+}
+
+.period {
+  font-family: Consolas, var(--mono);
+  font-size: 13px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+}
+
+.role {
+  font-family: var(--mono);
+  font-size: 14px;
+  opacity: 0.85;
+  grid-column: 1 / -1;
+}
+
+details[open] > :not(summary) {
+  /* tooltip-style card from the original timeline */
+  margin-top: 10px;
+}
+
+.job-summary,
+.highlights {
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.job-summary {
+  margin-bottom: 0;
+  padding: 12px 15px 0;
+  border: 1px solid var(--tooltip-border);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: rgba(39, 24, 16, 0.85);
+}
+
+.highlights {
+  padding: 12px 15px 12px 32px;
+  border: 1px solid var(--tooltip-border);
+  border-radius: 4px;
+  background: rgba(39, 24, 16, 0.85);
+  list-style: '› ';
+}
+
+.job-summary + .highlights {
+  margin-top: 0 !important;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+}
+
+.highlights li {
+  margin-bottom: 6px;
+}
+
+.highlights li:last-child {
+  margin-bottom: 0;
+}
+
+/* Contact */
+.contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.other-contacts {
+  font-family: Consolas, var(--mono);
+  font-size: 18px;
+  line-height: 30px;
+  opacity: 0.8;
+  display: flex;
+  flex-direction: column;
+}
+
+.get-in-touch {
+  text-align: right;
+  padding-left: 0;
+}
+
+.get-in-touch h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.get-in-touch .phone {
+  font-size: 40px;
+  color: var(--teal);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Small screens */
+@media (max-width: 760px) {
+  .container {
+    background: rgba(0, 0, 0, 0.78);
+  }
+
+  .sh-box {
+    padding: 36px 20px;
+  }
+
+  .hero {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .description {
+    padding-bottom: 0;
+  }
+
+  .position {
+    order: 3;
+    flex-basis: 100%;
+    padding: 16px 20px 36px;
+  }
+
+  .position p {
+    font-size: 22px;
+  }
+
+  .rocket {
+    width: 100px;
+    margin: 0 20px 0 auto;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .other-contacts {
+    font-size: 16px;
+    padding-bottom: 0;
+  }
+
+  .get-in-touch {
+    text-align: left;
+    padding-left: 20px;
+  }
+
+  .get-in-touch .phone {
+    font-size: 30px;
+  }
+
+  .about-me p {
+    text-align: left;
+  }
+
+  details summary {
+    grid-template-columns: 1fr;
+  }
+
+  .period {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .bulb2,
+  .bulb3 {
+    display: none;
+  }
+}
