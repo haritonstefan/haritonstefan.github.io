@@ -23,7 +23,7 @@ jobs:
       - name: Install, build and upload
         uses: withastro/action@v6
         env:
-          # Optional: add a repository variable CF_BEACON_TOKEN to enable Cloudflare Web Analytics.
+          # Only for hosting without the Cloudflare proxy (which injects the beacon itself). Leave unset otherwise.
           PUBLIC_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
 
   deploy:

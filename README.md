@@ -20,4 +20,5 @@ Pushing to `master` runs `.github/workflows/deploy.yml`. In the repo settings, *
 
 ## Analytics
 
-Cloudflare Web Analytics is wired in but off by default. Create a site in Cloudflare → Analytics & Logs → Web Analytics, copy the token, and add it as a repository variable `CF_BEACON_TOKEN` (Settings → Secrets and variables → Actions → Variables). The next deploy includes the beacon.
+shtefan.io is proxied through Cloudflare, which injects the Web Analytics beacon automatically, so nothing is needed in the code.
+The `CF_BEACON_TOKEN` repository variable is a fallback for hosting without the Cloudflare proxy: leave it unset while auto-injection is on, or the page gets two beacons.
