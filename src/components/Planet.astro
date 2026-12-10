@@ -1,0 +1,153 @@
+<svg class="planet" viewBox="-95 -62 190 112" width="190" height="112" aria-hidden="true">
+  <g class="stars">
+    <path d="M-72 -34v5M-74.5 -31.5h5" />
+    <path class="twinkle" d="M58 -47v6M55 -44h6" />
+    <path d="M-38 -50h.01M74 24h.01M-58 37h.01" />
+  </g>
+  <g transform="rotate(-20)">
+    <path d="M-45 .6C-44.5 -5 -24 -9.5 1 -9.3S44.6 -4.5 45 0" />
+    <g id="behind"></g>
+    <g class="solid">
+      <path d="M1 -27c15.3 .3 26.8 12.2 26.5 27.3S15.3 27.2 .2 27 -27.3 14.7 -27 -.4 -14 -27.3 1 -27" />
+      <path d="M-16.5 -10.5c2.3 -4 5.5 -6.8 9.5 -8.3M12 -15.5c2.4 -.6 4.3 .8 4 2.8M-9 18.5c2 1.6 4.5 2.5 7.2 2.7" />
+    </g>
+    <path d="M-45 .6C-44 5.4 -24 9.6 .5 9.4S45.2 4.8 45 0" />
+    <g id="in-front">
+      <g id="rocket" class="solid" transform="translate(56 12) rotate(-12)">
+        <path id="flame" d="M-7.5 -2.2 -14 0l6.5 2.2" />
+        <path d="M-2.5 -4 -8.5 -7.5 -7.5 -3.2M-2.5 4l-6 3.5 1 -4.3" />
+        <path d="M10.5 0C7 -4.4 0 -5 -7.5 -3.4v6.8C0 5 7 4.4 10.5 0Z" />
+        <circle cx="2.5" cy="0" r="1.4" />
+      </g>
+    </g>
+  </g>
+</svg>
+
+{/* Inline and in place, so the rocket is on the ground before the first paint. */}
+<script is:inline>
+  (() => {
+    const LAP = 14;
+    const PAD = 0.6;
+    const FLIGHT = 2.2;
+    const JOIN = 0.8 * Math.PI;
+    const ORBIT = { x: 80, y: 17 };
+
+    const svg = document.querySelector('.planet');
+    const [behind, inFront, rocket, flame] = ['behind', 'in-front', 'rocket', 'flame'].map((id) =>
+      document.getElementById(id)
+    );
+    const parked = rocket.getAttribute('transform');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const dots = Array.from({ length: 8 }, () => {
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      inFront.prepend(dot);
+      return dot;
+    });
+
+    const orbit = (angle) => ({
+      x: ORBIT.x * Math.cos(angle),
+      y: -ORBIT.y * Math.sin(angle),
+      dx: -ORBIT.x * Math.sin(angle),
+      dy: -ORBIT.y * Math.cos(angle),
+      far: Math.sin(angle),
+    });
+
+    const join = orbit(JOIN);
+    const launch = [
+      [-6, -36],
+      [-12, -66],
+      [join.x - join.dx * 0.7, join.y - join.dy * 0.7],
+      [join.x, join.y],
+    ];
+
+    // Where the rocket is at a given time: on the ground, on its way up, then in orbit.
+    function at(time) {
+      const t = (time - PAD) / FLIGHT;
+      if (t >= 1) return orbit(JOIN + ((time - PAD - FLIGHT) * 2 * Math.PI) / LAP);
+      const s = Math.max(t, 0);
+      // Starts from rest and arrives at orbital speed.
+      const u = s * s * (2.53 - 1.53 * s);
+      const v = 1 - u;
+      const curve = (i) =>
+        v * v * v * launch[0][i] + 3 * v * v * u * launch[1][i] + 3 * v * u * u * launch[2][i] + u * u * u * launch[3][i];
+      const slope = (i) =>
+        v * v * (launch[1][i] - launch[0][i]) +
+        2 * v * u * (launch[2][i] - launch[1][i]) +
+        u * u * (launch[3][i] - launch[2][i]);
+      return { x: curve(0), y: curve(1), dx: slope(0), dy: slope(1), far: join.far * u, flying: u };
+    }
+
+    const layer = (p) => (p.far > 0 && p.flying === undefined ? behind : inFront);
+    const put = (el, parent) => el.parentNode !== parent && parent.prepend(el);
+
+    let time = 0;
+    let speed = 1;
+    let boostUntil = 0;
+    let last = 0;
+    let frame = 0;
+    let visible = true;
+
+    function draw() {
+      const p = at(time);
+      const size = 1 - 0.18 * p.far;
+      // Shorter when it is heading towards us or away from us.
+      const foreshorten = (q) => Math.max(0.5, Math.hypot(q.dx, q.dy) / ORBIT.x);
+      const flying = p.flying !== undefined;
+      const length = flying ? 1 + (foreshorten(join) - 1) * p.flying : foreshorten(p);
+      const turn = (Math.atan2(p.dy, p.dx) * 180) / Math.PI;
+      rocket.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${turn}) scale(${size * length} ${size})`);
+      const parent = layer(p);
+      if (rocket.parentNode !== parent) parent.append(rocket);
+
+      const burn = flying ? 1.5 : 0.6 + speed * 0.25;
+      flame.setAttribute('d', `M-7.5 -2.2L${-7.5 - 6.5 * burn * (0.8 + 0.3 * Math.random())} 0L-7.5 2.2`);
+
+      dots.forEach((dot, i) => {
+        const then = time - (0.34 + i * 0.13) * (0.6 + speed * 0.4);
+        const q = at(then);
+        put(dot, layer(q));
+        dot.setAttribute('cx', q.x);
+        dot.setAttribute('cy', q.y);
+        dot.setAttribute('r', 1.1 - i * 0.08);
+        dot.setAttribute('opacity', then > PAD ? 0.8 - i * 0.1 : 0);
+      });
+    }
+
+    function tick(now) {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      speed += ((time < boostUntil ? 6 : 1) - speed) * Math.min(dt * 4, 1);
+      time += dt * speed;
+      draw();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function update() {
+      cancelAnimationFrame(frame);
+      if (still.matches) {
+        inFront.append(rocket);
+        rocket.setAttribute('transform', parked);
+        dots.forEach((dot) => dot.setAttribute('opacity', 0));
+      } else if (visible) {
+        last = performance.now();
+        draw();
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    function boost() {
+      if (time > PAD + FLIGHT && time >= boostUntil) boostUntil = time + LAP;
+    }
+
+    svg.addEventListener('pointerenter', boost);
+    document.querySelector('h1').addEventListener('pointerenter', boost);
+    still.addEventListener('change', update);
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === visible) return;
+      visible = entry.isIntersecting;
+      update();
+    }).observe(svg);
+    update();
+  })();
+</script>
