@@ -2,15 +2,15 @@
 import '@fontsource-variable/onest';
 import '../styles/global.css';
 
-// Cloudflare Web Analytics: set PUBLIC_CF_BEACON_TOKEN at build time to enable.
-const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
-
 interface Props {
   title: string;
   description: string;
 }
 
 const { title, description } = Astro.props;
+
+// Fallback only: Cloudflare's proxy already injects Web Analytics for shtefan.io.
+const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 
 <!doctype html>
@@ -20,21 +20,21 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#07080f" />
+    <meta name="color-scheme" content="dark" />
     <link rel="canonical" href={Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url} />
-    <link rel="icon" type="image/png" href="/img/rocket1.png" />
-    <link rel="preload" href="/fonts/MonadRegular.woff" as="font" type="font/woff" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
   </head>
   <body>
-    <div class="bulb bulb1" aria-hidden="true"></div>
-    <div class="bulb bulb2" aria-hidden="true"></div>
-    <div class="bulb bulb3" aria-hidden="true"></div>
-    <main class="container">
-      <slot />
-    </main>
+    <div class="sky" aria-hidden="true">
+      <div class="stars stars-1"></div>
+      <div class="stars stars-2"></div>
+      <div class="nebula"></div>
+    </div>
+    <slot />
     {
       cfToken && (
         <script

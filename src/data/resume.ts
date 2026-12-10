@@ -25,35 +25,25 @@ export const about = [
   'I am most productive in R&D environments, where I can be creative in solving interesting problems and business requirements.',
 ];
 
-export const skills = [
-  'Node.js',
-  'NestJS',
-  'Express',
-  'TypeScript',
-  'GraphQL',
-  'REST',
-  'Docker',
-  'Kubernetes',
-  'Istio',
-  'Google Cloud',
-  'AWS',
-  'Heroku',
-  'Microservice Architecture',
-  'Serverless Applications',
-  'Unit Testing',
-  'Testable Code',
-  'MongoDB',
-  'SQL',
-  'Linux',
-  'Unity',
-  'C#',
+export const skillGroups = [
+  { name: 'Backend', items: ['Node.js', 'TypeScript', 'NestJS', 'Express', 'GraphQL', 'Apollo', 'REST', 'gRPC'] },
+  { name: 'Cloud & DevOps', items: ['Kubernetes', 'Docker', 'Istio', 'Google Cloud', 'AWS', 'Serverless', 'CI/CD'] },
+  { name: 'Data', items: ['MongoDB', 'PostgreSQL', 'Redis', 'RabbitMQ'] },
+  { name: 'Craft', items: ['Microservices', 'Testable code', 'Unit testing', 'Linux', 'Unity', 'C#'] },
 ];
 
 export const languages = [
-  'Romanian - native',
-  'Russian - second language',
-  'English - fluent',
-  'French - intermediate',
+  { name: 'Romanian', level: 'Native' },
+  { name: 'Russian', level: 'Second language' },
+  { name: 'English', level: 'Fluent' },
+  { name: 'French', level: 'Intermediate' },
+];
+
+export const stats = [
+  { value: '12+', label: 'years shipping software' },
+  { value: '15M', label: 'users load-tested' },
+  { value: '−40%', label: 'AWS bill cut' },
+  { value: '2×', label: 'faster deploys' },
 ];
 
 export const certifications = [
