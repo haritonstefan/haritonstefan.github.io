@@ -1,0 +1,32 @@
+---
+import type { Job } from '../data/resume';
+
+interface Props {
+  jobs: Job[];
+}
+
+const { jobs } = Astro.props;
+---
+
+<ol class="jobs">
+  {
+    jobs.map((job) => (
+      <li>
+        <span class="years">{job.years}</span>
+        <div>
+          <h3>
+            {job.company}<span>, {job.role}</span>
+          </h3>
+          {job.summary && <p>{job.summary}</p>}
+          {job.notes && (
+            <ul>
+              {job.notes.map((note) => (
+                <li>{note}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>

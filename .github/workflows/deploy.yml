@@ -22,9 +22,6 @@ jobs:
         uses: actions/checkout@v7
       - name: Install, build and upload
         uses: withastro/action@v6
-        env:
-          # Only for hosting without the Cloudflare proxy (which injects the beacon itself). Leave unset otherwise.
-          PUBLIC_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
 
   deploy:
     needs: build

@@ -12,7 +12,9 @@ npm run build    # outputs to dist/
 
 ## Content
 
-All resume content lives in `src/data/resume.ts`. Styles are in `src/styles/global.css` (CSS-only starfield, no images). Font: Onest via `@fontsource-variable/onest`. `public/` holds `CNAME` and the favicon.
+All the text lives in `src/data/resume.ts`, worded as in the resume. Styles are in `src/styles/global.css`, including a print stylesheet, so printing the page gives a CV. Font: Onest via `@fontsource-variable/onest`. `public/` holds `CNAME` and the favicon.
+
+The "Last updated" date in the footer is typed by hand.
 
 ## Deploy
 
@@ -21,4 +23,3 @@ Pushing to `master` runs `.github/workflows/deploy.yml`. In the repo settings, *
 ## Analytics
 
 shtefan.io is proxied through Cloudflare, which injects the Web Analytics beacon automatically, so nothing is needed in the code.
-The `CF_BEACON_TOKEN` repository variable is a fallback for hosting without the Cloudflare proxy: leave it unset while auto-injection is on, or the page gets two beacons.

@@ -1,172 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
-import {
-  profile,
-  about,
-  skillGroups,
-  languages,
-  certifications,
-  experience,
-  stats,
-} from '../data/resume';
+import Jobs from '../components/Jobs.astro';
+import Planet from '../components/Planet.astro';
+import { profile, about, jobs, earlierJobs, skills, languages, certification } from '../data/resume';
 
-const fullName = `${profile.firstName} ${profile.lastName}`;
 const phoneHref = `tel:${profile.phone.replace(/\s+/g, '')}`;
-const nav = [
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#contact', label: 'Contact' },
-];
 ---
 
-<Base
-  title={`${fullName} · ${profile.title}`}
-  description={`${fullName}, ${profile.title}. Node.js, TypeScript, GraphQL, Kubernetes and cloud.`}
->
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top" aria-label={`${fullName}, home`}>
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>shtefan<span class="dim">.io</span></span>
-      </a>
-      <nav aria-label="Sections">
-        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      </nav>
+<Base title={`${profile.name}, ${profile.title}`} description={`${profile.name}, ${profile.title}. ${skills}`}>
+  <header>
+    <div>
+      <h1>{profile.name}</h1>
+      <p>{profile.title}, {profile.city}</p>
+      <p class="slogan">{profile.slogan}</p>
     </div>
+    <Planet />
   </header>
 
-  <main id="top">
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Backend · Cloud · Distributed systems</p>
-        <h1>
-          <span class="first">{profile.firstName}</span>
-          <span class="last">{profile.lastName}</span>
-        </h1>
-        <p class="role">{profile.title}</p>
-        <p class="slogan">{profile.slogan}</p>
-        <div class="cta">
-          <a class="btn btn-primary" href={`mailto:${profile.email}`}>Get in touch</a>
-          <a class="btn btn-ghost" href={profile.github} rel="noopener" target="_blank">GitHub ↗</a>
-        </div>
-      </div>
-      <div class="orbit-art" aria-hidden="true">
-        <div class="ring ring-1"><span class="moon"></span></div>
-        <div class="ring ring-2"><span class="moon moon-2"></span></div>
-        <div class="ring ring-3"><span class="moon moon-3"></span></div>
-        <div class="sun"></div>
-      </div>
+  <main>
+    <section class="about" aria-label="About">
+      {about.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 
-    <section class="wrap stats" aria-label="Highlights">
-      {
-        stats.map((s) => (
-          <div class="stat">
-            <span class="stat-value">{s.value}</span>
-            <span class="stat-label">{s.label}</span>
-          </div>
-        ))
-      }
+    <section class="experience">
+      <h2>Experience</h2>
+      <Jobs jobs={jobs} />
+      <h2 class="earlier">Earlier</h2>
+      <Jobs jobs={earlierJobs} />
     </section>
 
-    <section id="about" class="wrap section">
-      <h2 class="section-title"><span>01</span>About</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          {about.map((p) => <p>{p}</p>)}
-        </div>
-        <aside class="card side">
-          <h3>Languages</h3>
-          <ul class="lang-list">
-            {
-              languages.map((l) => (
-                <li>
-                  <span>{l.name}</span>
-                  <span class="dim">{l.level}</span>
-                </li>
-              ))
-            }
-          </ul>
-          <h3>Certification</h3>
-          <ul>
-            {
-              certifications.map((c) => (
-                <li>
-                  <a href={c.url} rel="noopener" target="_blank">{c.name} ↗</a>
-                </li>
-              ))
-            }
-          </ul>
-        </aside>
-      </div>
+    <section class="skills">
+      <h2>Technical skills</h2>
+      <p>{skills}</p>
+      <p>{languages}</p>
+      <p>Certification: <a href={certification.url}>{certification.name}</a></p>
     </section>
 
-    <section id="skills" class="wrap section">
-      <h2 class="section-title"><span>02</span>Skills</h2>
-      <div class="skills-grid">
-        {
-          skillGroups.map((g) => (
-            <div class="card">
-              <h3>{g.name}</h3>
-              <ul class="chips">
-                {g.items.map((s) => <li>{s}</li>)}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section id="experience" class="wrap section">
-      <h2 class="section-title"><span>03</span>Experience</h2>
-      <ol class="timeline">
-        {
-          experience.map((job, i) => (
-            <li class:list={['job', { current: job.current }]}>
-              <span class="node" aria-hidden="true" />
-              <details class="card job-card" open={i < 2}>
-                <summary>
-                  <span class="job-head">
-                    <span class="company">{job.company}</span>
-                    <span class="job-role">{job.role}</span>
-                  </span>
-                  <span class="period">
-                    {job.current && <span class="badge">Now</span>}
-                    {job.period}
-                  </span>
-                  <span class="chev" aria-hidden="true" />
-                </summary>
-                <div class="job-body">
-                  {job.summary && <p class="job-summary">{job.summary}</p>}
-                  <ul class="highlights">
-                    {job.highlights.map((h) => <li>{h}</li>)}
-                  </ul>
-                </div>
-              </details>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section id="contact" class="wrap section">
-      <div class="contact card">
-        <div>
-          <h2 class="contact-title">Let's build something.</h2>
-          <p class="dim">{profile.slogan} Based in {profile.location}.</p>
-        </div>
-        <ul class="contact-links">
-          <li><a href={`mailto:${profile.email}`}><span class="dim">Email</span>{profile.email}</a></li>
-          <li><a href={phoneHref}><span class="dim">Phone</span>{profile.phone}</a></li>
-          <li><a href={profile.github} rel="noopener" target="_blank"><span class="dim">GitHub</span>haritonstefan</a></li>
-        </ul>
-      </div>
+    <section class="contact">
+      <h2>Contact</h2>
+      <p>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>,{' '}
+        <a href={`https://${profile.github}`}>{profile.github}</a>,{' '}
+        <a href={`https://www.${profile.linkedin}`}>{profile.linkedin}</a>,{' '}
+        <a href={phoneHref}>{profile.phone}</a>
+      </p>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <span>© {new Date().getFullYear()} {fullName}</span>
-    <span class="dim">Built with Astro</span>
-  </footer>
+  <footer>Last updated December 2026, launched from {profile.city}</footer>
 </Base>
