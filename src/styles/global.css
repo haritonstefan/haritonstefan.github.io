@@ -324,7 +324,7 @@ footer {
     margin-top: 0.3rem;
   }
 
-  h2::after,
+  h2:not(.earlier)::after,
   .planet,
   footer {
     display: none;
