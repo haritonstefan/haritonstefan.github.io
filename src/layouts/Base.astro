@@ -1,5 +1,9 @@
 ---
+import '@fontsource-variable/onest';
 import '../styles/global.css';
+
+// Cloudflare Web Analytics: set PUBLIC_CF_BEACON_TOKEN at build time to enable.
+const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 
 interface Props {
   title: string;
@@ -31,5 +35,15 @@ const { title, description } = Astro.props;
     <main class="container">
       <slot />
     </main>
+    {
+      cfToken && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: cfToken })}
+        />
+      )
+    }
   </body>
 </html>

@@ -1,10 +1,4 @@
 @font-face {
-  font-family: Consolas;
-  src: url('/fonts/Consolas.woff') format('woff'), url('/fonts/Consolas.ttf') format('truetype');
-  font-display: swap;
-}
-
-@font-face {
   font-family: Monad;
   src: url('/fonts/MonadRegular.woff') format('woff'), url('/fonts/MonadRegular.ttf') format('truetype');
   font-display: swap;
@@ -23,7 +17,8 @@
   --chip: #176878;
   --tooltip-bg: #271810;
   --tooltip-border: #56443b;
-  --mono: CallingCode, Consolas, ui-monospace, monospace;
+  --mono: CallingCode, ui-monospace, monospace;
+  --sans: 'Onest Variable', Onest, system-ui, sans-serif;
 }
 
 *,
@@ -389,7 +384,7 @@ details summary:focus-visible {
 }
 
 .period {
-  font-family: Consolas, var(--mono);
+  font-family: var(--sans);
   font-size: 13px;
   opacity: 0.8;
   text-transform: uppercase;
@@ -456,7 +451,7 @@ details[open] > :not(summary) {
 }
 
 .other-contacts {
-  font-family: Consolas, var(--mono);
+  font-family: var(--sans);
   font-size: 18px;
   line-height: 30px;
   opacity: 0.8;
