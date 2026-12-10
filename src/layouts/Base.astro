@@ -8,9 +8,6 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-
-// Fallback only: Cloudflare's proxy already injects Web Analytics for shtefan.io.
-const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 
 <!doctype html>
@@ -35,15 +32,5 @@ const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
       <div class="nebula"></div>
     </div>
     <slot />
-    {
-      cfToken && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: cfToken })}
-        />
-      )
-    }
   </body>
 </html>

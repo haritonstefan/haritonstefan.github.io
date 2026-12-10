@@ -21,4 +21,3 @@ Pushing to `master` runs `.github/workflows/deploy.yml`. In the repo settings, *
 ## Analytics
 
 shtefan.io is proxied through Cloudflare, which injects the Web Analytics beacon automatically, so nothing is needed in the code.
-The `CF_BEACON_TOKEN` repository variable is a fallback for hosting without the Cloudflare proxy: leave it unset while auto-injection is on, or the page gets two beacons.
