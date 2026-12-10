@@ -12,7 +12,7 @@ npm run build    # outputs to dist/
 
 ## Content
 
-All resume content lives in `src/data/resume.ts`. Styles are in `src/styles/global.css`, static assets (fonts, images, `CNAME`) in `public/`.
+All resume content lives in `src/data/resume.ts`. Styles are in `src/styles/global.css` (CSS-only starfield, no images). Font: Onest via `@fontsource-variable/onest`. `public/` holds `CNAME` and the favicon.
 
 ## Deploy
 

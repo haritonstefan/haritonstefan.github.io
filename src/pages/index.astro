@@ -3,115 +3,170 @@ import Base from '../layouts/Base.astro';
 import {
   profile,
   about,
-  skills,
+  skillGroups,
   languages,
   certifications,
   experience,
+  stats,
 } from '../data/resume';
 
 const fullName = `${profile.firstName} ${profile.lastName}`;
 const phoneHref = `tel:${profile.phone.replace(/\s+/g, '')}`;
+const nav = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#contact', label: 'Contact' },
+];
 ---
 
 <Base
   title={`${fullName} · ${profile.title}`}
   description={`${fullName}, ${profile.title}. Node.js, TypeScript, GraphQL, Kubernetes and cloud.`}
 >
-  <p class="sh-box slogan">{profile.slogan}</p>
-
-  <hr class="shadow-line" />
-
-  <header class="row hero">
-    <div class="sh-box description">
-      <h1>
-        <span class="first">{profile.firstName}</span>
-        <span class="last">{profile.lastName}</span>
-      </h1>
-    </div>
-    <div class="sh-box position">
-      <p>{profile.title}</p>
-    </div>
-    <div class="rocket">
-      <img src="/img/rocket.png" alt="" width="145" height="145" />
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label={`${fullName}, home`}>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>shtefan<span class="dim">.io</span></span>
+      </a>
+      <nav aria-label="Sections">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
     </div>
   </header>
 
-  <hr class="shadow-line" />
-
-  <section class="sh-box about-me" aria-labelledby="about-title">
-    <h2 class="title" id="about-title">About Me</h2>
-    {about.map((p) => <p>{p}</p>)}
-  </section>
-
-  <hr class="shadow-line" />
-
-  <div class="row two-col">
-    <section class="sh-box skills" aria-labelledby="skills-title">
-      <h2 class="title" id="skills-title">Skills</h2>
-      <ul class="skills-block">
-        {skills.map((s) => <li class="item">{s}</li>)}
-      </ul>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Backend · Cloud · Distributed systems</p>
+        <h1>
+          <span class="first">{profile.firstName}</span>
+          <span class="last">{profile.lastName}</span>
+        </h1>
+        <p class="role">{profile.title}</p>
+        <p class="slogan">{profile.slogan}</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>Get in touch</a>
+          <a class="btn btn-ghost" href={profile.github} rel="noopener" target="_blank">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="orbit-art" aria-hidden="true">
+        <div class="ring ring-1"><span class="moon"></span></div>
+        <div class="ring ring-2"><span class="moon moon-2"></span></div>
+        <div class="ring ring-3"><span class="moon moon-3"></span></div>
+        <div class="sun"></div>
+      </div>
     </section>
 
-    <section class="sh-box languages" aria-labelledby="languages-title">
-      <h2 class="title" id="languages-title">Languages</h2>
-      <ul class="languages-block">
-        {languages.map((l) => <li class="item">{l}</li>)}
-      </ul>
+    <section class="wrap stats" aria-label="Highlights">
+      {
+        stats.map((s) => (
+          <div class="stat">
+            <span class="stat-value">{s.value}</span>
+            <span class="stat-label">{s.label}</span>
+          </div>
+        ))
+      }
+    </section>
 
-      <h2 class="title cert-title">Certification</h2>
-      <ul class="languages-block">
+    <section id="about" class="wrap section">
+      <h2 class="section-title"><span>01</span>About</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          {about.map((p) => <p>{p}</p>)}
+        </div>
+        <aside class="card side">
+          <h3>Languages</h3>
+          <ul class="lang-list">
+            {
+              languages.map((l) => (
+                <li>
+                  <span>{l.name}</span>
+                  <span class="dim">{l.level}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <h3>Certification</h3>
+          <ul>
+            {
+              certifications.map((c) => (
+                <li>
+                  <a href={c.url} rel="noopener" target="_blank">{c.name} ↗</a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap section">
+      <h2 class="section-title"><span>02</span>Skills</h2>
+      <div class="skills-grid">
         {
-          certifications.map((c) => (
-            <li class="item">
-              <a href={c.url} rel="noopener" target="_blank">{c.name}</a>
+          skillGroups.map((g) => (
+            <div class="card">
+              <h3>{g.name}</h3>
+              <ul class="chips">
+                {g.items.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="experience" class="wrap section">
+      <h2 class="section-title"><span>03</span>Experience</h2>
+      <ol class="timeline">
+        {
+          experience.map((job, i) => (
+            <li class:list={['job', { current: job.current }]}>
+              <span class="node" aria-hidden="true" />
+              <details class="card job-card" open={i < 2}>
+                <summary>
+                  <span class="job-head">
+                    <span class="company">{job.company}</span>
+                    <span class="job-role">{job.role}</span>
+                  </span>
+                  <span class="period">
+                    {job.current && <span class="badge">Now</span>}
+                    {job.period}
+                  </span>
+                  <span class="chev" aria-hidden="true" />
+                </summary>
+                <div class="job-body">
+                  {job.summary && <p class="job-summary">{job.summary}</p>}
+                  <ul class="highlights">
+                    {job.highlights.map((h) => <li>{h}</li>)}
+                  </ul>
+                </div>
+              </details>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </section>
-  </div>
 
-  <hr class="shadow-line" />
+    <section id="contact" class="wrap section">
+      <div class="contact card">
+        <div>
+          <h2 class="contact-title">Let's build something.</h2>
+          <p class="dim">{profile.slogan} Based in {profile.location}.</p>
+        </div>
+        <ul class="contact-links">
+          <li><a href={`mailto:${profile.email}`}><span class="dim">Email</span>{profile.email}</a></li>
+          <li><a href={phoneHref}><span class="dim">Phone</span>{profile.phone}</a></li>
+          <li><a href={profile.github} rel="noopener" target="_blank"><span class="dim">GitHub</span>haritonstefan</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-  <section class="sh-box experience" aria-labelledby="experience-title">
-    <h2 class="title" id="experience-title">Experience</h2>
-
-    <ol class="orbit">
-      {
-        experience.map((job, i) => (
-          <li class:list={['stop', { present: job.current }]}>
-            <span class="planet" aria-hidden="true" />
-            <details open={i === 0}>
-              <summary>
-                <span class="company">{job.company}</span>
-                <span class="role">{job.role}</span>
-                <span class="period">{job.period}</span>
-              </summary>
-              {job.summary && <p class="job-summary">{job.summary}</p>}
-              <ul class="highlights">
-                {job.highlights.map((h) => <li>{h}</li>)}
-              </ul>
-            </details>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <hr class="shadow-line" />
-
-  <footer class="row contact">
-    <div class="sh-box other-contacts">
-      <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      <a href={profile.github} rel="noopener" target="_blank">github.com/haritonstefan</a>
-      <span>{profile.location}</span>
-    </div>
-    <div class="sh-box get-in-touch">
-      <h2>Get in Touch</h2>
-      <a class="phone" href={phoneHref}>{profile.phone}</a>
-    </div>
+  <footer class="wrap footer">
+    <span>© {new Date().getFullYear()} {fullName}</span>
+    <span class="dim">Built with Astro</span>
   </footer>
-
-  <hr class="shadow-line" />
 </Base>
