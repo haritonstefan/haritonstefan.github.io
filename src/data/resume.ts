@@ -11,11 +11,14 @@ export const profile = {
   title: 'Senior Backend Engineer',
   city: 'Chișinău',
   slogan: "You imagine it, I'll make it work.",
-  email: 'hariton.stefan@outlook.com',
+  email: 'hello@shtefan.io',
   phone: '+373 69 73 86 94',
   github: 'github.com/haritonstefan',
   linkedin: 'linkedin.com/in/stefanhariton',
 };
+
+export const description =
+  'Experience in building projects from ground-up, starting with choosing frameworks, style, approach, to the configuration of CI/CD pipelines and cloud deployment.';
 
 export const about = [
   'Self driven in both contexts, a team and independent. Had the experience to work in teams from 2 to 20, and the opportunity to lead small in-company projects / bigger tasks. Grew from junior to senior through the „best practices everywhere” phase, and now I’m able to find the middle ground depending on the environment/context, striving to achieve the best quality and efficiency.',
