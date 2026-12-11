@@ -2,19 +2,32 @@
 import Base from '../layouts/Base.astro';
 import Jobs from '../components/Jobs.astro';
 import Planet from '../components/Planet.astro';
-import { profile, description, about, jobs, earlierJobs, skills, languages, certification } from '../data/resume';
+import { profile, company, description, about, jobs, earlierJobs, skills, languages, certification } from '../data/resume';
 
 const phoneHref = `tel:${profile.phone.replace(/\s+/g, '')}`;
+
+const personId = new URL('#person', Astro.site).href;
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': personId,
   name: profile.name,
   jobTitle: profile.title,
   url: Astro.site,
   address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'MD' },
-  worksFor: { '@type': 'Organization', name: jobs[0].company },
-  sameAs: [`https://${profile.github}`, `https://www.${profile.linkedin}`],
+  worksFor: [
+    { '@type': 'Organization', name: jobs[0].company },
+    {
+      '@type': 'Organization',
+      // The id catto.codes uses for itself in its own structured data.
+      '@id': `${company.url}/#organization`,
+      name: company.name,
+      url: company.url,
+      founder: { '@id': personId },
+    },
+  ],
+  sameAs: [`https://${profile.github}`, `https://www.${profile.linkedin}`, company.url],
 };
 ---
 
@@ -23,6 +36,7 @@ const person = {
     <div>
       <h1>{profile.name}</h1>
       <p>{profile.title}, {profile.city}</p>
+      <p>Founder of <a href={company.url}>{company.name}</a></p>
       <p class="slogan">{profile.slogan}</p>
     </div>
     <Planet />

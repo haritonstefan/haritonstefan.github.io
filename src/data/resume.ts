@@ -17,6 +17,11 @@ export const profile = {
   linkedin: 'linkedin.com/in/stefanhariton',
 };
 
+export const company = {
+  name: 'Catto',
+  url: 'https://catto.codes',
+};
+
 export const description =
   'Experience in building projects from ground-up, starting with choosing frameworks, style, approach, to the configuration of CI/CD pipelines and cloud deployment.';
 
