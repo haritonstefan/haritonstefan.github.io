@@ -2,12 +2,23 @@
 import Base from '../layouts/Base.astro';
 import Jobs from '../components/Jobs.astro';
 import Planet from '../components/Planet.astro';
-import { profile, about, jobs, earlierJobs, skills, languages, certification } from '../data/resume';
+import { profile, description, about, jobs, earlierJobs, skills, languages, certification } from '../data/resume';
 
 const phoneHref = `tel:${profile.phone.replace(/\s+/g, '')}`;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: Astro.site,
+  address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'MD' },
+  worksFor: { '@type': 'Organization', name: jobs[0].company },
+  sameAs: [`https://${profile.github}`, `https://www.${profile.linkedin}`],
+};
 ---
 
-<Base title={`${profile.name}, ${profile.title}`} description={`${profile.name}, ${profile.title}. ${skills}`}>
+<Base title={`${profile.name}, ${profile.title}`} description={description} structuredData={person}>
   <header>
     <div>
       <h1>{profile.name}</h1>
@@ -38,8 +49,9 @@ const phoneHref = `tel:${profile.phone.replace(/\s+/g, '')}`;
 
     <section class="contact">
       <h2>Contact</h2>
+      {/* email_off stops Cloudflare from hiding the address from anything that doesn't run JavaScript. */}
       <p>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>,{' '}
+        <!--email_off--><a href={`mailto:${profile.email}`}>{profile.email}</a><!--/email_off-->,{' '}
         <a href={`https://${profile.github}`}>{profile.github}</a>,{' '}
         <a href={`https://www.${profile.linkedin}`}>{profile.linkedin}</a>,{' '}
         <a href={phoneHref}>{profile.phone}</a>
