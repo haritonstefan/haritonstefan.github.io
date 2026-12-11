@@ -18,7 +18,7 @@ export const profile = {
 };
 
 export const company = {
-  name: 'Catto',
+  name: 'Catto Codes',
   url: 'https://catto.codes',
 };
 
